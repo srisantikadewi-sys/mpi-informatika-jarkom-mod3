@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="id" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Pembelajaran Interaktif - Jaringan Komputer & Internet</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0b0f19;
+        }
+        /* Custom Scrollbar for Sleek Dark Theme */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111827;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #374151;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4b5563;
+        }
+    </style>
+</head>
+<body class="h-full text-slate-100 flex items-center justify-center p-2 sm:p-4 overflow-hidden">
+
+    <!-- Outer Presentation Container: Forces 16:9 aspect ratio container beautifully -->
+    <div class="relative w-full max-w-[1400px] aspect-[16/9] bg-slate-900 rounded-3xl overflow-hidden border border-slate-800 shadow-2xl flex flex-col">
+        
+        <!-- TOP DECORATIVE BAR & HEADER -->
+        <header class="h-16 border-b border-slate-800 bg-slate-950/80 backdrop-blur px-6 flex items-center justify-between shrink-0 z-10">
+            <div class="flex items-center space-x-3">
+                <!-- Glowing Tech Dot -->
+                <span class="relative flex h-3 w-3">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-3 w-3 bg-cyan-500"></span>
+                </span>
+                <div>
+                    <h1 class="text-base font-bold tracking-wide bg-gradient-to-r from-cyan-400 via-teal-400 to-indigo-400 bg-clip-text text-transparent">
+                        JARINGAN KOMPUTER & INTERNET
+                    </h1>
+                    <p class="text-[10px] text-slate-400 font-medium tracking-wider">INFORMATIKA KELAS X - FASE E</p>
+                </div>
+            </div>
+
+            <!-- Identity Badge -->
+            <div class="flex items-center space-x-3 bg-slate-900/90 border border-slate-800 px-3 py-1.5 rounded-full">
+                <div class="w-7 h-7 rounded-full bg-gradient-to-tr from-indigo-500 to-cyan-500 flex items-center justify-center text-xs font-bold text-white shadow-lg">
+                    SD
+                </div>
+                <div class="text-right">
+                    <p class="text-[10px] font-bold text-slate-200">Sri Santika Dewi, S.Kom.</p>
+                    <p class="text-[9px] text-cyan-400 font-semibold">SMAN 1 Karawang</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- MAIN GRID CONTENT (Split Half-Left Content, Half-Right 3D Frame) -->
+        <main class="flex-1 grid grid-cols-12 overflow-hidden bg-slate-950/30">
+            
+            <!-- LEFT PANEL: Interactive Tabs (Objectives, Material, Evaluation) -->
+            <section class="col-span-6 flex flex-col border-r border-slate-800 bg-gradient-to-b from-slate-900/60 to-slate-950/80 overflow-hidden">
+                
+                <!-- Tab Controls -->
+                <div class="flex border-b border-slate-800/80 bg-slate-950/40 p-2 gap-2 shrink-0">
+                    <button onclick="switchTab('tujuan')" id="tab-tujuan" class="flex-1 py-2 px-3 text-xs font-bold rounded-lg transition-all duration-300 flex items-center justify-center space-x-2 bg-gradient-to-r from-cyan-500/10 to-indigo-500/10 border border-cyan-500/30 text-cyan-400">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
+                        <span>Tujuan</span>
+                    </button>
+                    <button onclick="switchTab('materi')" id="tab-materi" class="flex-1 py-2 px-3 text-xs font-bold rounded-lg transition-all duration-300 flex items-center justify-center space-x-2 border border-transparent text-slate-400 hover:bg-slate-800/40 hover:text-slate-200">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                        <span>Materi</span>
+                    </button>
+                    <button onclick="switchTab('evaluasi')" id="tab-evaluasi" class="flex-1 py-2 px-3 text-xs font-bold rounded-lg transition-all duration-300 flex items-center justify-center space-x-2 border border-transparent text-slate-400 hover:bg-slate-800/40 hover:text-slate-200">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+                        <span>Evaluasi</span>
+                    </button>
+                </div>
+
+                <!-- Tab Contents Container -->
+                <div class="flex-1 overflow-y-auto p-5 relative">
+                    
+                    <!-- TAB 1: TUJUAN PEMBELAJARAN -->
+                    <div id="content-tujuan" class="space-y-4 tab-content transition-all duration-300 opacity-100">
+                        <div class="bg-gradient-to-br from-indigo-950/40 to-slate-900 border border-indigo-500/20 p-5 rounded-2xl relative overflow-hidden">
+                            <div class="absolute right-0 top-0 w-32 h-32 bg-indigo-500/5 rounded-full blur-2xl"></div>
+                            <span class="inline-block text-[10px] font-extrabold uppercase tracking-widest bg-indigo-500/20 text-indigo-300 px-2.5 py-1 rounded-md mb-3">
+                                Alur Konten ( Fase E )
+                            </span>
+                            <h3 class="text-lg font-bold text-slate-100 mb-2">Target Capaian Pembelajaran</h3>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Peserta didik mampu memahami konektivitas jaringan lokal, komunikasi data via ponsel, konektivitas internet melalui jaringan kabel & nirkabel (bluetooth, wifi, internet), proteksi data saat terhubung ke internet, serta memahami enkripsi data untuk keamanan.
+                            </p>
+                        </div>
+
+                        <div class="space-y-3">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 px-1">Tujuan Khusus Pembelajaran:</h4>
+                            
+                            <div class="flex items-start space-x-3 bg-slate-950/40 p-3 rounded-xl border border-slate-800/60 hover:border-cyan-500/30 transition-colors">
+                                <div class="w-6 h-6 rounded-lg bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center shrink-0 mt-0.5">
+                                    <span class="text-xs font-bold text-cyan-400">1</span>
+                                </div>
+                                <p class="text-xs text-slate-300 leading-relaxed">Menganalisis perbedaan mekanisme konektivitas jaringan lokal (LAN) dan jaringan global (Internet) beserta teknologi fisiknya secara tepat.</p>
+                            </div>
+
+                            <div class="flex items-start space-x-3 bg-slate-950/40 p-3 rounded-xl border border-slate-800/60 hover:border-cyan-500/30 transition-colors">
+                                <div class="w-6 h-6 rounded-lg bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center shrink-0 mt-0.5">
+                                    <span class="text-xs font-bold text-cyan-400">2</span>
+                                </div>
+                                <p class="text-xs text-slate-300 leading-relaxed">Menjelaskan konsep pemancaran gelombang data seluler nirkabel serta membedakan fungsi komunikasi via Bluetooth, Wi-Fi, dan GPRS/LTE.</p>
+                            </div>
+
+                            <div class="flex items-start space-x-3 bg-slate-950/40 p-3 rounded-xl border border-slate-800/60 hover:border-cyan-500/30 transition-colors">
+                                <div class="w-6 h-6 rounded-lg bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center shrink-0 mt-0.5">
+                                    <span class="text-xs font-bold text-cyan-400">3</span>
+                                </div>
+                                <p class="text-xs text-slate-300 leading-relaxed">Mengidentifikasi pentingnya keamanan data (enkripsi) serta cara memproteksi akun dan enkripsi enkapsulasi data saat berselancar di internet.</p>
+                            </div>
+                        </div>
+
+                        <!-- Info Hint -->
+                        <div class="bg-amber-500/5 border border-amber-500/20 rounded-xl p-3 flex items-center space-x-3">
+                            <span class="text-amber-400">💡</span>
+                            <p class="text-[10px] text-slate-300 leading-normal">
+                                <strong>Petunjuk Belajar:</strong> Klik tab <strong class="text-amber-300">Materi</strong> untuk membaca materi esensial, amati visualisasi model 3D di sebelah kanan, lalu uji pemahaman Anda di tab <strong class="text-amber-300">Evaluasi</strong>.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- TAB 2: URAIAN MATERI -->
+                    <div id="content-materi" class="space-y-5 tab-content transition-all duration-300 opacity-100 hidden">
+                        <!-- Navigation sub-tabs inside material -->
+                        <div class="flex space-x-2 bg-slate-950/60 p-1 rounded-lg border border-slate-800">
+                            <button onclick="showSubMateri('jaringan')" id="sub-jaringan" class="flex-1 py-1.5 text-[10px] font-bold rounded-md bg-cyan-500/10 text-cyan-400 transition-colors">1. Konsep Jaringan</button>
+                            <button onclick="showSubMateri('internet')" id="sub-internet" class="flex-1 py-1.5 text-[10px] font-bold rounded-md text-slate-400 hover:text-slate-200 transition-colors">2. Internet & Protokol</button>
+                            <button onclick="showSubMateri('keamanan')" id="sub-keamanan" class="flex-1 py-1.5 text-[10px] font-bold rounded-md text-slate-400 hover:text-slate-200 transition-colors">3. Proteksi & Enkripsi</button>
+                        </div>
+
+                        <!-- Sub-Materi 1: Jaringan -->
+                        <div id="sub-content-jaringan" class="space-y-3 sub-material">
+                            <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800">
+                                <h4 class="text-sm font-bold text-cyan-400 mb-2 flex items-center">
+                                    <span class="w-1.5 h-3 bg-cyan-500 rounded-full mr-2"></span>
+                                    Apa itu Jaringan Komputer?
+                                </h4>
+                                <p class="text-xs text-slate-300 leading-relaxed">
+                                    Jaringan komputer adalah sekumpulan komputer mandiri yang saling dihubungkan menggunakan media transmisi (kabel atau nirkabel) untuk saling berbagi sumber daya (data, file, printer) dan berkomunikasi.
+                                </p>
+                            </div>
+                            <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800 space-y-2">
+                                <h4 class="text-xs font-bold text-indigo-400 uppercase tracking-wider">Jenis-Jenis Jaringan Berdasarkan Jangkauan Geografis:</h4>
+                                <ul class="space-y-1.5 text-xs text-slate-300">
+                                    <li class="flex items-center space-x-2">
+                                        <span class="w-1.5 h-1.5 bg-indigo-500 rounded-full"></span>
+                                        <span><strong>LAN (Local Area Network):</strong> Terbatas gedung/ruangan (cth: lab komputer sekolah).</span>
+                                    </li>
+                                    <li class="flex items-center space-x-2">
+                                        <span class="w-1.5 h-1.5 bg-indigo-500 rounded-full"></span>
+                                        <span><strong>MAN (Metropolitan Area Network):</strong> Satu kota/kabupaten (menghubungkan cabang dinas).</span>
+                                    </li>
+                                    <li class="flex items-center space-x-2">
+                                        <span class="w-1.5 h-1.5 bg-indigo-500 rounded-full"></span>
+                                        <span><strong>WAN (Wide Area Network):</strong> Antarnegara bahkan antarkontinen.</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Sub-Materi 2: Internet -->
+                        <div id="sub-content-internet" class="space-y-3 sub-material hidden">
+                            <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800">
+                                <h4 class="text-sm font-bold text-cyan-400 mb-2 flex items-center">
+                                    <span class="w-1.5 h-3 bg-cyan-500 rounded-full mr-2"></span>
+                                    Internet (Interconnected Network)
+                                </h4>
+                                <p class="text-xs text-slate-300 leading-relaxed">
+                                    Internet adalah jaringan global raksasa yang menghubungkan milyaran perangkat di seluruh penjuru dunia menggunakan protokol standar global, yaitu <strong>TCP/IP</strong> (Transmission Control Protocol/Internet Protocol).
+                                </p>
+                            </div>
+                            <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800 space-y-2">
+                                <h4 class="text-xs font-bold text-indigo-400 uppercase tracking-wider">Metode Konektivitas yang Umum:</h4>
+                                <ul class="space-y-1.5 text-xs text-slate-300">
+                                    <li class="flex items-center space-x-2">
+                                        <span class="w-1.5 h-1.5 bg-cyan-500 rounded-full"></span>
+                                        <span><strong>Kabel (Wired):</strong> Serat Optik (Fiber Optic), Coaxial, Twisted Pair (UTP/STP).</span>
+                                    </li>
+                                    <li class="flex items-center space-x-2">
+                                        <span class="w-1.5 h-1.5 bg-cyan-500 rounded-full"></span>
+                                        <span><strong>Nirkabel (Wireless):</strong> Wi-Fi, Bluetooth, Satellite, Jaringan Seluler (LTE, 5G).</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Sub-Materi 3: Keamanan -->
+                        <div id="sub-content-keamanan" class="space-y-3 sub-material hidden">
+                            <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800">
+                                <h4 class="text-sm font-bold text-cyan-400 mb-2 flex items-center">
+                                    <span class="w-1.5 h-3 bg-cyan-500 rounded-full mr-2"></span>
+                                    Proteksi Data & Enkripsi
+                                </h4>
+                                <p class="text-xs text-slate-300 leading-relaxed">
+                                    Ketika terhubung ke internet, data kita rentan disadap. Salah satu teknologi perlindungan utama adalah <strong>Enkripsi</strong>—proses mengubah teks biasa (*plaintext*) menjadi kode rahasia (*ciphertext*) yang sulit dimengerti tanpa kunci sandi yang tepat.
+                                </p>
+                            </div>
+                            <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800 space-y-2">
+                                <h4 class="text-xs font-bold text-indigo-400 uppercase tracking-wider">Protokol Keamanan Populer:</h4>
+                                <ul class="space-y-1.5 text-xs text-slate-300">
+                                    <li class="flex items-center space-x-2">
+                                        <span class="w-1.5 h-1.5 bg-rose-500 rounded-full"></span>
+                                        <span><strong>HTTPS (Secure HTTP):</strong> Enkripsi komunikasi web client ke server menggunakan SSL/TLS.</span>
+                                    </li>
+                                    <li class="flex items-center space-x-2">
+                                        <span class="w-1.5 h-1.5 bg-rose-500 rounded-full"></span>
+                                        <span><strong>WPA2/WPA3:</strong> Enkripsi otentikasi jaringan Wi-Fi dari pembajak frekuensi.</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 3: EVALUASI (10 MULTIPLE CHOICE QUESTIONS) -->
+                    <div id="content-evaluasi" class="space-y-4 tab-content transition-all duration-300 opacity-100 hidden">
+                        
+                        <!-- Quiz Start/Default Screen -->
+                        <div id="quiz-intro" class="text-center py-6 space-y-4">
+                            <div class="w-16 h-16 bg-indigo-500/10 border border-indigo-500/20 rounded-full flex items-center justify-center mx-auto shadow-inner text-indigo-400 text-2xl font-bold">
+                                📊
+                            </div>
+                            <div>
+                                <h3 class="text-base font-bold text-slate-100">Evaluasi Pembelajaran Interaktif</h3>
+                                <p class="text-xs text-slate-400 mt-1 max-w-[320px] mx-auto">
+                                    Uji kompetensi Anda dengan menyelesaikan 10 soal pilihan ganda (opsi A hingga E) yang telah disesuaikan dengan kurikulum Fase E.
+                                </p>
+                            </div>
+                            <button onclick="startQuiz()" class="px-5 py-2.5 bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold text-xs rounded-xl shadow-lg shadow-cyan-500/10 transition-all duration-300">
+                                Mulai Kerjakan Soal
+                            </button>
+                        </div>
+
+                        <!-- Question Screen Container (Hidden by default) -->
+                        <div id="quiz-container" class="hidden space-y-4">
+                            <!-- Progress Bar -->
+                            <div class="flex items-center justify-between text-[10px] text-slate-400">
+                                <span class="font-bold">Pertanyaan <span id="current-question-num">1</span> dari 10</span>
+                                <span class="font-semibold" id="quiz-percentage">10% Selesai</span>
+                            </div>
+                            <div class="w-full bg-slate-950/80 rounded-full h-1.5 border border-slate-800">
+                                <div id="quiz-progress-bar" class="bg-gradient-to-r from-cyan-500 to-indigo-500 h-1.5 rounded-full transition-all duration-300" style="width: 10%"></div>
+                            </div>
+
+                            <!-- Question Text -->
+                            <div class="bg-slate-950/50 p-4 rounded-xl border border-slate-800/80">
+                                <p class="text-xs font-semibold text-slate-200 leading-relaxed" id="question-text">Loading...</p>
+                            </div>
+
+                            <!-- 5 Option List -->
+                            <div class="space-y-2" id="options-container">
+                                <!-- Generated Dynamically via JS -->
+                            </div>
+
+                            <!-- Navigation Buttons -->
+                            <div class="flex items-center justify-between pt-2 border-t border-slate-800/60">
+                                <button id="prev-btn" onclick="prevQuestion()" class="px-4 py-2 bg-slate-950 hover:bg-slate-900 border border-slate-800 text-slate-300 text-[11px] font-bold rounded-lg transition-colors">
+                                    Kembali
+                                </button>
+                                <button id="next-btn" onclick="nextQuestion()" class="px-4 py-2 bg-gradient-to-r from-cyan-500 to-cyan-600 hover:from-cyan-400 hover:to-cyan-500 text-white text-[11px] font-bold rounded-lg transition-all shadow-md shadow-cyan-500/5">
+                                    Berikutnya
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Result Screen (Hidden by default) -->
+                        <div id="quiz-result" class="hidden text-center py-6 space-y-4">
+                            <div class="w-20 h-20 rounded-full bg-gradient-to-tr from-cyan-500/10 to-indigo-500/10 border border-cyan-500/30 flex items-center justify-center mx-auto shadow-lg">
+                                <span class="text-3xl" id="result-emoji">🎯</span>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-extrabold text-slate-100">Hasil Evaluasi Anda</h3>
+                                <p class="text-xs text-slate-400 mt-1" id="result-text-caption">Selamat telah menyelesaikan evaluasi!</p>
+                            </div>
+                            
+                            <!-- Score Display -->
+                            <div class="inline-flex flex-col items-center justify-center bg-slate-950/60 px-6 py-3 rounded-2xl border border-slate-800">
+                                <span class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Nilai Anda</span>
+                                <span class="text-3xl font-extrabold text-cyan-400" id="result-score">0 / 100</span>
+                                <span class="text-[10px] text-emerald-400 font-semibold mt-1" id="passing-status">Tuntas</span>
+                            </div>
+
+                            <!-- Action button -->
+                            <div class="pt-2">
+                                <button onclick="restartQuiz()" class="px-4 py-2 bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 text-xs font-bold rounded-lg transition-colors">
+                                    Coba Lagi
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- LEFT FOOTER: Copyright and Source Info -->
+                <footer class="h-10 bg-slate-950/40 border-t border-slate-800/80 px-4 flex items-center justify-between text-[10px] text-slate-500 shrink-0">
+                    <span>Kurikulum Merdeka 2026</span>
+                    <span>SMAN 1 Karawang</span>
+                </footer>
+            </section>
+
+            <!-- RIGHT PANEL: FULL HEIGHT 3D/AR ASSEMBLER WORLD EMBED -->
+            <section class="col-span-6 relative flex flex-col bg-[#0e1320]">
+                <!-- Header of the 3D panel with quick guide -->
+                <div class="absolute top-3 left-3 z-20 flex items-center space-x-2 bg-slate-950/80 backdrop-blur border border-slate-800 px-3 py-1.5 rounded-xl shadow-lg">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span class="text-[10px] font-bold text-slate-200 uppercase tracking-wider">3D/AR Media Interactive</span>
+                </div>
+                
+                <div class="absolute top-3 right-3 z-20 flex items-center space-x-1.5 bg-slate-950/80 backdrop-blur border border-slate-800 px-2 py-1.5 rounded-xl shadow-lg text-[9px] text-slate-300">
+                    <span class="opacity-80">Geser mouse/jari untuk rotasi model 3D</span>
+                </div>
+
+                <!-- Embedded 3D Iframe Element filled to outer bounds -->
+                <div class="w-full h-full p-2 relative">
+                    <iframe 
+                        class="w-full h-full border border-slate-800/50 rounded-2xl bg-gradient-to-tr from-slate-950 to-slate-900 shadow-2xl relative" 
+                        src="https://viewer.assemblrworld.com/Embed/-RV3p9WsTadGAVvEhGwk" 
+                        allow="camera; microphone; gyroscope; accelerometer; magnetometer; xr-spatial-tracking; fullscreen" 
+                        allowFullScreen>
+                    </iframe>
+                </div>
+
+                <!-- Footer description badge overlay -->
+                <div class="absolute bottom-4 left-4 right-4 bg-gradient-to-r from-slate-950/90 to-slate-900/90 backdrop-blur border border-slate-800/80 p-3 rounded-xl flex items-center justify-between shadow-xl">
+                    <div class="space-y-0.5">
+                        <h5 class="text-[10px] font-bold text-slate-200">Interactive Object Assemblr</h5>
+                        <p class="text-[9px] text-slate-400">Visualisasi 3D perangkat & topologi jaringan interaktif</p>
+                    </div>
+                    <span class="text-[9px] bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 px-2 py-0.5 rounded-md font-bold uppercase tracking-wider">AR Ready</span>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- MAIN JAVASCRIPT LOGIC (Interactive Tabs & Advanced Quiz Engine) -->
+    <script>
+        // Tab switching logic
+        function switchTab(tabId) {
+            // Hide all contents and remove highlights
+            const tabs = ['tujuan', 'materi', 'evaluasi'];
+            tabs.forEach(t => {
+                document.getElementById(`content-${t}`).classList.add('hidden');
+                
+                // Reset styling
+                const tabBtn = document.getElementById(`tab-${t}`);
+                tabBtn.className = "flex-1 py-2 px-3 text-xs font-bold rounded-lg transition-all duration-300 flex items-center justify-center space-x-2 border border-transparent text-slate-400 hover:bg-slate-800/40 hover:text-slate-200";
+            });
+
+            // Show active tab
+            document.getElementById(`content-${tabId}`).classList.remove('hidden');
+            
+            // Highlight active button
+            const activeBtn = document.getElementById(`tab-${tabId}`);
+            if (tabId === 'tujuan') {
+                activeBtn.className = "flex-1 py-2 px-3 text-xs font-bold rounded-lg transition-all duration-300 flex items-center justify-center space-x-2 bg-gradient-to-r from-cyan-500/10 to-indigo-500/10 border border-cyan-500/30 text-cyan-400";
+            } else if (tabId === 'materi') {
+                activeBtn.className = "flex-1 py-2 px-3 text-xs font-bold rounded-lg transition-all duration-300 flex items-center justify-center space-x-2 bg-gradient-to-r from-cyan-500/10 to-indigo-500/10 border border-cyan-500/30 text-cyan-400";
+            } else {
+                activeBtn.className = "flex-1 py-2 px-3 text-xs font-bold rounded-lg transition-all duration-300 flex items-center justify-center space-x-2 bg-gradient-to-r from-cyan-500/10 to-indigo-500/10 border border-cyan-500/30 text-cyan-400";
+            }
+        }
+
+        // Sub-materi navigation logic
+        function showSubMateri(subId) {
+            const subs = ['jaringan', 'internet', 'keamanan'];
+            subs.forEach(s => {
+                document.getElementById(`sub-content-${s}`).classList.add('hidden');
+                const subBtn = document.getElementById(`sub-${s}`);
+                subBtn.className = "flex-1 py-1.5 text-[10px] font-bold rounded-md text-slate-400 hover:text-slate-200 transition-colors";
+            });
+
+            document.getElementById(`sub-content-${subId}`).classList.remove('hidden');
+            document.getElementById(`sub-${subId}`).className = "flex-1 py-1.5 text-[10px] font-bold rounded-md bg-cyan-500/10 text-cyan-400 transition-colors";
+        }
+
+        // ================= QUIZ ENGINE SYSTEM =================
+        const questions = [
+            {
+                q: "Apa fungsi utama dari protokol internet IP Address pada sistem jaringan komputer?",
+                options: [
+                    "A. Mengubah data digital menjadi analog",
+                    "B. Menyediakan antarmuka grafis untuk pengguna internet",
+                    "C. Berperan sebagai identitas alamat unik setiap perangkat di jaringan",
+                    "D. Mengatur kapasitas memori RAM komputer pengirim",
+                    "E. Menghubungkan printer secara fisik ke jaringan"
+                ],
+                correct: 2 // Option C
+            },
+            {
+                q: "Perangkat keras jaringan komputer yang bekerja di Layer 3 (Network Layer) dan bertugas meneruskan paket data antar subnet yang berbeda adalah...",
+                options: [
+                    "A. Hub",
+                    "B. Repeater",
+                    "C. Switch Layer 2",
+                    "D. Router",
+                    "E. Network Interface Card (NIC)"
+                ],
+                correct: 3 // Option D
+            },
+            {
+                q: "Topologi jaringan komputer yang semua node-nya terhubung ke sebuah perangkat pusat berupa Hub atau Switch disebut sebagai topologi...",
+                options: [
+                    "A. Topologi Bus",
+                    "B. Topologi Star",
+                    "C. Topologi Ring",
+                    "D. Topologi Mesh",
+                    "E. Topologi Tree"
+                ],
+                correct: 1 // Option B
+            },
+            {
+                q: "Protokol transmisi web yang menerapkan sistem enkripsi data menggunakan sertifikat SSL/TLS untuk keamanan dinamakan...",
+                options: [
+                    "A. HTTP",
+                    "B. FTP",
+                    "C. SMTP",
+                    "D. HTTPS",
+                    "E. DHCP"
+                ],
+                correct: 3 // Option D
+            },
+            {
+                q: "Jenis media transmisi berkabel yang mentransmisikan data menggunakan gelombang cahaya melalui serat kaca yang tipis dan cepat adalah...",
+                options: [
+                    "A. Kabel Coaxial",
+                    "B. Kabel UTP Cat 5e",
+                    "C. Kabel STP Cat 6",
+                    "D. Kabel Fiber Optic (Serat Optik)",
+                    "E. Kabel Telepon Tembaga"
+                ],
+                correct: 3 // Option D
+            },
+            {
+                q: "Manakah di bawah ini yang merupakan contoh penulisan alamat IPv4 (IP v4) kelas C yang valid?",
+                options: [
+                    "A. 192.168.1.1",
+                    "B. 300.200.100.1",
+                    "C. 10.0.0.999",
+                    "D. http://google.com",
+                    "E. FE80::1ff:fe23"
+                ],
+                correct: 0 // Option A
+            },
+            {
+                q: "Layanan di internet yang berfungsi menerjemahkan nama domain (seperti google.com) menjadi IP Address numerik komputer adalah...",
+                options: [
+                    "A. World Wide Web (WWW)",
+                    "B. Domain Name System (DNS)",
+                    "C. File Transfer Protocol (FTP)",
+                    "D. Dynamic Host Configuration Protocol (DHCP)",
+                    "E. Proxy Server"
+                ],
+                correct: 1 // Option B
+            },
+            {
+                q: "Dalam model referensi OSI (Open Systems Interconnection) yang terdiri atas 7 lapisan, lapisan fisik tempat kabel dan sinyal bekerja adalah...",
+                options: [
+                    "A. Application Layer",
+                    "B. Physical Layer",
+                    "C. Network Layer",
+                    "D. Transport Layer",
+                    "E. Session Layer"
+                ],
+                correct: 1 // Option B
+            },
+            {
+                q: "Metode komunikasi nirkabel berjarak dekat (personal area network) yang digunakan untuk transfer data multimedia antar-ponsel pintar adalah...",
+                options: [
+                    "A. Fiber to the Home (FTTH)",
+                    "B. Local Area Network (LAN)",
+                    "C. Bluetooth",
+                    "D. Satellite Link",
+                    "E. Ethernet"
+                ],
+                correct: 2 // Option C
+            },
+            {
+                q: "Keamanan jaringan nirkabel (Wi-Fi) yang umum digunakan untuk mengenkripsi password dan data agar terhindar dari penyadapan udara adalah...",
+                options: [
+                    "A. SQL Injection",
+                    "B. WPA2/WPA3",
+                    "C. HTML5 Security",
+                    "D. FTP Secure",
+                    "E. Anti-Spam Protocol"
+                ],
+                correct: 1 // Option B
+            }
+        ];
+
+        let currentQuestion = 0;
+        let userAnswers = Array(questions.length).fill(null);
+
+        function startQuiz() {
+            document.getElementById('quiz-intro').classList.add('hidden');
+            document.getElementById('quiz-container').classList.remove('hidden');
+            document.getElementById('quiz-result').classList.add('hidden');
+            currentQuestion = 0;
+            userAnswers = Array(questions.length).fill(null);
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const qData = questions[currentQuestion];
+            document.getElementById('current-question-num').innerText = currentQuestion + 1;
+            document.getElementById('question-text').innerText = qData.q;
+            
+            // Progress Bar Update
+            const percentage = ((currentQuestion + 1) / questions.length) * 100;
+            document.getElementById('quiz-percentage').innerText = `${Math.round(percentage)}% Selesai`;
+            document.getElementById('quiz-progress-bar').style.width = `${percentage}%`;
+
+            // Options Generator
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+            
+            qData.options.forEach((opt, idx) => {
+                const isSelected = userAnswers[currentQuestion] === idx;
+                const optionBtn = document.createElement('button');
+                optionBtn.className = `w-full text-left p-3 text-[11px] font-medium rounded-xl border transition-all duration-200 flex items-center space-x-3 ${
+                    isSelected 
+                        ? 'bg-gradient-to-r from-indigo-500/20 to-cyan-500/20 border-cyan-500 text-cyan-300 font-semibold' 
+                        : 'bg-slate-950/40 border-slate-800/80 text-slate-300 hover:border-slate-700 hover:bg-slate-900/50'
+                }`;
+                optionBtn.onclick = () => selectOption(idx);
+                
+                // Styled radio icon
+                const radioCircle = document.createElement('div');
+                radioCircle.className = `w-4 h-4 rounded-full border flex items-center justify-center shrink-0 ${
+                    isSelected ? 'border-cyan-400 bg-cyan-400/20' : 'border-slate-600'
+                }`;
+                if (isSelected) {
+                    const dot = document.createElement('div');
+                    dot.className = 'w-1.5 h-1.5 rounded-full bg-cyan-400';
+                    radioCircle.appendChild(dot);
+                }
+
+                const optText = document.createElement('span');
+                optText.innerText = opt;
+
+                optionBtn.appendChild(radioCircle);
+                optionBtn.appendChild(optText);
+                optionsContainer.appendChild(optionBtn);
+            });
+
+            // Adjust navigation buttons
+            document.getElementById('prev-btn').style.visibility = currentQuestion === 0 ? 'hidden' : 'visible';
+            if (currentQuestion === questions.length - 1) {
+                document.getElementById('next-btn').innerText = 'Selesai & Kirim';
+                document.getElementById('next-btn').className = "px-4 py-2 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white text-[11px] font-bold rounded-lg transition-all shadow-md shadow-emerald-500/5";
+            } else {
+                document.getElementById('next-btn').innerText = 'Berikutnya';
+                document.getElementById('next-btn').className = "px-4 py-2 bg-gradient-to-r from-cyan-500 to-cyan-600 hover:from-cyan-400 hover:to-cyan-500 text-white text-[11px] font-bold rounded-lg transition-all shadow-md shadow-cyan-500/5";
+            }
+        }
+
+        function selectOption(index) {
+            userAnswers[currentQuestion] = index;
+            showQuestion(); // Redraw with selected states
+        }
+
+        function prevQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                showQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            if (userAnswers[currentQuestion] === null) {
+                // Prevent going next without answering - simple elegant custom warning border flicker
+                const optionsBox = document.getElementById('options-container');
+                optionsBox.classList.add('animate-shake');
+                setTimeout(() => optionsBox.classList.remove('animate-shake'), 400);
+                return;
+            }
+
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                showQuestion();
+            } else {
+                calculateResults();
+            }
+        }
+
+        function calculateResults() {
+            let correctCount = 0;
+            questions.forEach((q, idx) => {
+                if (userAnswers[idx] === q.correct) {
+                    correctCount++;
+                }
+            });
+
+            const score = Math.round((correctCount / questions.length) * 100);
+            
+            document.getElementById('quiz-container').classList.add('hidden');
+            document.getElementById('quiz-result').classList.remove('hidden');
+            
+            // Score values
+            const scoreEl = document.getElementById('result-score');
+            scoreEl.innerText = `${score} / 100`;
+
+            const emojiEl = document.getElementById('result-emoji');
+            const captionEl = document.getElementById('result-text-caption');
+            const statusEl = document.getElementById('passing-status');
+
+            if (score >= 75) {
+                emojiEl.innerText = "🏆";
+                captionEl.innerText = "Luar biasa! Pemahaman Anda tentang jaringan komputer sangat matang.";
+                statusEl.innerText = "LULUS / TUNTAS KKM";
+                statusEl.className = "text-[10px] text-emerald-400 font-bold mt-1 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20";
+            } else {
+                emojiEl.innerText = "📚";
+                captionEl.innerText = "Ayo belajar lagi! Amati model 3D di kanan untuk mempermudah pemahaman.";
+                statusEl.innerText = "REMIDIAL / BELUM TUNTAS";
+                statusEl.className = "text-[10px] text-amber-400 font-bold mt-1 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20";
+            }
+        }
+
+        function restartQuiz() {
+            startQuiz();
+        }
+    </script>
+</body>
+</html>
